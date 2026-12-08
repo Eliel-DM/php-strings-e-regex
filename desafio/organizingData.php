@@ -1,19 +1,15 @@
 <?php
 
 function orderAndCleanDataReceived(array $dataArray): array {
-    $dataArrayTemp  = [];
 
-    if (sizeof($dataArray) != 1) {
-        $countSizeArray =  sizeof($dataArray);
+    // Mesmo caso haja strings de nomes em diferentes objetos, o código abaixo remove as partes vazias e faz um merge para um único array principal. 
 
-        foreach ($dataArray as $itens) {
-            $arrayTemp[] = $itens;
-            foreach ($arrayTemp as $content) {
-                array_push($dataArrayTemp, $content);
-            }
-        }
+    $dataArrayOrder = [];
+    foreach ($dataArray as $itens) {
+        $partesDeItens = array_filter(explode(';', $itens));
+        $dataArrayOrder = array_merge($dataArrayOrder, $partesDeItens);
     }
 
-    var_dump($dataArrayTemp);
-    return $dataArrayTemp;
+    var_dump($dataArrayOrder);
+    return $dataArrayOrder;
 }
