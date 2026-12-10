@@ -11,7 +11,7 @@ function orderAndCleanDataReceived(array $dataArray): array {
     }
     // Organizando agora a String em um array de chave e valor 
 
-    $chaves = ['nome completo', 'e-mail', 'telefone', 'URL', 'senha', 'observação'];
+    $chaves = ['nome completo', 'email', 'telefone', 'URL', 'senha', 'observacao'];
     $dataArrayOrderResult = [];
 
     foreach ($dataArrayOrder as $linha) {
@@ -21,4 +21,24 @@ function orderAndCleanDataReceived(array $dataArray): array {
     }
 
     return $dataArrayOrderResult;
+}
+
+function checkBadWords(string $palpite): bool {
+    $texto = urlencode($palpite);
+
+    /*
+    A API retornou TRUE mesmo assim, então essa parte do código ficará comentada (É possível inserir palavras personalizadas).
+
+    $palavrasProibidas = ['caramba', 'droga'];
+    $extras = urlencode(implode(',', $palavrasProibidas));
+     */
+
+    $url = "http://www.purgomalum.com/service/containsprofanity?text={$texto}&add={}";
+    $temPalavrao = file_get_contents($url);
+
+    if ($temPalavrao) {
+        return true;
+    } else {
+        return false;
+    }
 }
