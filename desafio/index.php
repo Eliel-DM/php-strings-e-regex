@@ -12,6 +12,6 @@ $dataArray = [
 
 $arrayOrganizado = orderAndCleanDataReceived($dataArray);
 
-$primeiroValor = $arrayOrganizado[0];
+$primeiroValor = $arrayOrganizado[3];
 
-var_dump(checkBadWords($primeiroValor['observacao']));
+var_dump(emailValidador($primeiroValor['email']));

@@ -41,3 +41,16 @@ function checkBadWords(string $palpite): string {
         return $palpite;
     }
 }
+
+function emailValidador(string $email): string {
+    $regex = '/^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/'; // Regex topzera criado pelo gemini
+
+    if (preg_match($regex, $email) === 1) {
+        return "O email: $email é válido!";
+    } else {
+        return "O email: $email é inválido!";
+    }
+}
+
+function passwordValidator(string $password): string {
+}
