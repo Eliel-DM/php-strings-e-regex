@@ -26,17 +26,17 @@ function orderAndCleanDataReceived(array $dataArray): array {
 function checkBadWords(string $palpite): bool {
     $texto = urlencode($palpite);
 
-    /*
-    A API retornou TRUE mesmo assim, então essa parte do código ficará comentada (É possível inserir palavras personalizadas).
 
+    // Possível inserir palavras personizalidas.
     $palavrasProibidas = ['caramba', 'droga'];
     $extras = urlencode(implode(',', $palavrasProibidas));
-     */
 
-    $url = "http://www.purgomalum.com/service/containsprofanity?text={$texto}&add={}";
+
+    $url = "http://www.purgomalum.com/service/containsprofanity?text=" . urlencode($texto) . "&add={$extras}";
     $temPalavrao = file_get_contents($url);
+    var_dump($temPalavrao);
 
-    if ($temPalavrao) {
+    if ($temPalavrao == 'true') {
         return true;
     } else {
         return false;
