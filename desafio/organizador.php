@@ -11,7 +11,7 @@ function orderAndCleanDataReceived(array $dataArray): array {
     }
     // Organizando agora a String em um array de chave e valor 
 
-    $chaves = ['nome completo', 'email', 'telefone', 'URL', 'senha', 'observacao'];
+    $chaves = ['nome completo', 'email', 'telefone', 'url', 'senha', 'observacao'];
     $dataArrayOrderResult = [];
 
     foreach ($dataArrayOrder as $linha) {
@@ -23,8 +23,8 @@ function orderAndCleanDataReceived(array $dataArray): array {
     return $dataArrayOrderResult;
 }
 
-function checkBadWords(string $palpite): string {
-    $texto = urlencode($palpite);
+function checkBadWords(string $observacao): string {
+    $texto = urlencode($observacao);
 
 
     // Possível inserir palavras personizalidas.
@@ -38,7 +38,7 @@ function checkBadWords(string $palpite): string {
     if ($temPalavrao == 'true') {
         return "Palpite censurado, palavras indevidas!";
     } else {
-        return $palpite;
+        return $observacao;
     }
 }
 
@@ -61,4 +61,7 @@ function passwordValidator(string $password): string {
     } else {
         return "A senha é Fraca!";
     }
+}
+
+function urlValidador(string $url) {
 }
