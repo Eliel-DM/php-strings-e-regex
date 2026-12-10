@@ -23,7 +23,7 @@ function orderAndCleanDataReceived(array $dataArray): array {
     return $dataArrayOrderResult;
 }
 
-function checkBadWords(string $palpite): bool {
+function checkBadWords(string $palpite): string {
     $texto = urlencode($palpite);
 
 
@@ -34,11 +34,10 @@ function checkBadWords(string $palpite): bool {
 
     $url = "http://www.purgomalum.com/service/containsprofanity?text=" . urlencode($texto) . "&add={$extras}";
     $temPalavrao = file_get_contents($url);
-    var_dump($temPalavrao);
 
     if ($temPalavrao == 'true') {
-        return true;
+        return "Palpite censurado, palavras indevidas!";
     } else {
-        return false;
+        return $palpite;
     }
 }

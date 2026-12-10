@@ -12,6 +12,6 @@ $dataArray = [
 
 $arrayOrganizado = orderAndCleanDataReceived($dataArray);
 
-$primeiroValor = $arrayOrganizado[4];
+$primeiroValor = $arrayOrganizado[0];
 
 var_dump(checkBadWords($primeiroValor['observacao']));
