@@ -12,6 +12,6 @@ $dataArray = [
 
 $arrayOrganizado = orderAndCleanDataReceived($dataArray);
 
-$primeiroValor = $arrayOrganizado[3];
+$primeiroValor = $arrayOrganizado[0];
 
-var_dump(emailValidador($primeiroValor['email']));
+var_dump(passwordValidator($primeiroValor['senha']));

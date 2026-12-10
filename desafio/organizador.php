@@ -53,4 +53,12 @@ function emailValidador(string $email): string {
 }
 
 function passwordValidator(string $password): string {
+    $regex = '/^.{8,}$/u';
+    $segura  = preg_match($regex, $password) === 1;
+
+    if ($segura) {
+        return "A senha é Forte!";
+    } else {
+        return "A senha é Fraca!";
+    }
 }
