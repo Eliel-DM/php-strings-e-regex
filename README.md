@@ -123,7 +123,39 @@ php regex.php
 
 A pasta [`desafio/`](desafio/) contém um desafio prático que resume os aprendizados do curso: **limpar, validar e gerar um relatório** a partir de fichas de cadastro "sujas".
 
-➡️ Confira o enunciado completo em [`desafio/desafio.md`](desafio/desafio.md)
+➡️ Enunciado completo em [`desafio/desafio.md`](desafio/desafio.md)
+
+### Solução
+
+| Arquivo | Papel |
+|---|---|
+| [`desafio/index.php`](desafio/index.php) | Entrada: define os dados brutos, processa e imprime o relatório |
+| [`desafio/organizador.php`](desafio/organizador.php) | Funções de organização, validação e formatação |
+
+```bash
+php desafio/index.php
+```
+
+**Como funciona:**
+
+1. **`orderAndCleanDataReceived()`** — separa as fichas por `;` e os campos por `,` (com limite `6`, para não quebrar a observação que pode conter vírgulas), aplica `trim()` em cada campo e monta um array associativo: `nome completo`, `email`, `telefone`, `url`, `senha`, `observacao`.
+2. **Validações** por ficha:
+   - **E-mail** (`emailValidador`) — regex `/^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/`
+   - **URL** (`urlValidator`) — remove a `/` final com `rtrim()` e exige `https://` no início e `.br` no fim (`str_starts_with()` + `str_ends_with()`)
+   - **Senha** (`passwordValidator`) — mínimo de 8 caracteres com regex `/^.{8,}$/u`
+   - **Telefone** (`phoneValidator`) — regex `/^\(\d{2}\) \d{4,5}-\d{4}$/`, aceitando `(XX) XXXX-XXXX` e `(XX) XXXXX-XXXX`
+   - **Observação** (`checkBadWords`) — consulta a API [Purgomalum](https://www.purgomalum.com/) para detectar palavrões (com lista extra: `caramba`, `droga`); se houver, substitui por `Palpite censurado, palavras indevidas!`
+3. **`formatOutputMessage()`** — monta cada linha do relatório com heredoc.
+
+**Saída:**
+
+```
+Ana Silva - O email: ana.SILVA@empresa.com.br é válido!, URL válida!, A senha é Fraca!, Telefone válido!, Gostei do produto, poxa muito legal
+Bruno Dias - O email: bruno#dias-empresa.com.br é inválido!, URL inválida!, A senha é Forte!, Telefone válido!, Palpite censurado, palavras indevidas!
+Carla Souza - O email: carla@empresa.com.br é válido!, URL válida!, A senha é Forte!, Telefone inválido!, Tudo ok
+Diego Oliveira - O email: diego.oliveira@empresa.com.br é válido!, URL válida!, A senha é Forte!, Telefone válido!, Entrega rápida, mas a caixa veio amassada
+Elena Costa - O email: elena.costa@empresa..com é inválido!, URL inválida!, A senha é Fraca!, Telefone válido!, Palpite censurado, palavras indevidas!
+```
 
 ---
 
