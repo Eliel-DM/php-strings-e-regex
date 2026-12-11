@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 function orderAndCleanDataReceived(array $dataArray): array {
 
     // Organizando as strings de forma individual em um array;
@@ -63,5 +65,11 @@ function passwordValidator(string $password): string {
     }
 }
 
-function urlValidador(string $url) {
+function urlValidador(string $url): string {
+    $url = rtrim($url, '/');
+    if ($url == str_starts_with($url, 'https://') && str_ends_with($url, '.br')) {
+        return 'URL válida!';
+    } else {
+        return 'URL inválida!';
+    }
 }

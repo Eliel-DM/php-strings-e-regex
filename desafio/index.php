@@ -1,6 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 include_once __DIR__ . "/organizador.php";
+
 
 $dataArray = [
   ' Ana Silva , ana.SILVA@empresa.com.br , (21) 99999-8888 , https://site.com.br/ , abc123 , Gostei do produto, poxa muito legal ;
@@ -12,6 +15,6 @@ $dataArray = [
 
 $arrayOrganizado = orderAndCleanDataReceived($dataArray);
 
-$primeiroValor = $arrayOrganizado[0];
+$primeiroValor = $arrayOrganizado[3];
 
-var_dump(passwordValidator($primeiroValor['senha']));
+var_dump(urlValidador($primeiroValor['url']));
