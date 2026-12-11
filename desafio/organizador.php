@@ -54,9 +54,9 @@ function emailValidador(string $email): string {
     }
 }
 
-function passwordValidator(string $password): string {
+function passwordValidator(string $senha): string {
     $regex = '/^.{8,}$/u';
-    $segura  = preg_match($regex, $password) === 1;
+    $segura  = preg_match($regex, $senha) === 1;
 
     if ($segura) {
         return "A senha é Forte!";
@@ -65,11 +65,35 @@ function passwordValidator(string $password): string {
     }
 }
 
-function urlValidador(string $url): string {
+function urlValidator(string $url): string {
     $url = rtrim($url, '/');
     if ($url == str_starts_with($url, 'https://') && str_ends_with($url, '.br')) {
         return 'URL válida!';
     } else {
         return 'URL inválida!';
     }
+}
+
+function phoneValidator(string $telefone): string {
+    $regex = '/^\(\d{2}\) \d{4,5}-\d{4}$/';
+
+    if (preg_match($regex, $telefone) === 1) {
+        return "Telefone válido!";
+    } else {
+        return "Telefone inválido!";
+    }
+}
+
+function formatOutputMessage(array $arrayFormatado): string {
+
+    $emailResult = emailValidador($arrayFormatado['email']);
+    $urlResult = urlValidator($arrayFormatado['url']);
+    $passwordResult = passwordValidator($arrayFormatado['senha']);
+    $telefoneResult = phoneValidator($arrayFormatado['telefone']);
+    $observacaoResult = checkBadWords($arrayFormatado['observacao']);
+
+    $resultado = <<<RESULTADO
+    {$arrayFormatado['nome completo']} - {$emailResult}, {$urlResult}, {$passwordResult}, {$telefoneResult}, {$observacaoResult}
+    RESULTADO;
+    return $resultado;
 }
